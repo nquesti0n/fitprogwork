@@ -15,7 +15,7 @@ public class JsonExtractor implements DataExtractor {
         
         String jacksonPath = fieldPath.replace("[", "").replace("]", "");
         
-        // Ищем узел по пути и возвращаем текст
+    
         JsonNode targetNode = rootNode.at(jacksonPath);
         return targetNode.asText();
     }

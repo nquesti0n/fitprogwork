@@ -3,7 +3,7 @@ package ru.omstu.fitprogwork.lab2;
 public class Lab2Main {
     public static void main(String[] args) {
         try {
-            // Тест 1: JSON
+            // JSON
             String jsonFile = "data.json";
             DataExtractor jsonExtractor = ExtractorFactory.getExtractor(jsonFile);
             
@@ -11,7 +11,7 @@ public class Lab2Main {
             System.out.println("Имя: " + jsonExtractor.extractValue(jsonFile, "/name"));
             System.out.println("Сестра: " + jsonExtractor.extractValue(jsonFile, "/relation/[1]/name"));
 
-            // Тест 2: XML
+            // XML
             String xmlFile = "data.xml";
             DataExtractor xmlExtractor = ExtractorFactory.getExtractor(xmlFile);
             

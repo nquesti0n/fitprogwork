@@ -5,6 +5,20 @@ public class ExtractRequest {
     private String data;
     private String path;
 
+   @Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+    ExtractRequest that = (ExtractRequest) o;
+    return java.util.Objects.equals(type, that.type) && 
+           java.util.Objects.equals(data, that.data) && 
+           java.util.Objects.equals(path, that.path);
+}
+
+@Override
+public int hashCode() {
+    return java.util.Objects.hash(type, data, path);
+}
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
     public String getData() { return data; }

@@ -1,15 +1,11 @@
-package ru.omstu.fitprogwork.lab4.service;
+package ru.omstu.fitprogwork.lab3.service;
 
 import org.junit.jupiter.api.Test;
-import ru.omstu.fitprogwork.lab3.service.YamlExtractorService;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * Unit-тесты на YamlExtractorService (без Spring-контекста).
- * Проверяют сам алгоритм парсинга YAML.
- */
+
 class YamlExtractorServiceTest {
 
     private final YamlExtractorService extractor = new YamlExtractorService();

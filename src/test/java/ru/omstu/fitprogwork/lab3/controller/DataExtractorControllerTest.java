@@ -1,4 +1,4 @@
-package ru.omstu.fitprogwork.lab4.controller;
+package ru.omstu.fitprogwork.lab3.controller;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

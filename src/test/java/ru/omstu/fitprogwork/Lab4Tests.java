@@ -68,13 +68,13 @@ class Lab4Tests {
         req2.setData("{\"name\": \"Alex\"}");
         req2.setPath("/name");
 
-        System.out.println("Кэш до запросов:           " + cacheService.getCache());
+        System.out.println("Кэш до запросов:           " + cacheService.getCacheAsString());
 
         processingService.process(req1);
-        System.out.println("Кэш после первого запроса: " + cacheService.getCache());
+        System.out.println("Кэш после первого запроса: " + cacheService.getCacheAsString());
 
         processingService.process(req2);
-        System.out.println("Кэш после второго запроса: " + cacheService.getCache());
+        System.out.println("Кэш после второго запроса: " + cacheService.getCacheAsString());
 
         assertEquals(2, cacheService.size());
     }

@@ -1,9 +1,11 @@
 package ru.omstu.fitprogwork;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import ru.omstu.fitprogwork.lab3.dto.ExtractRequest;
+import ru.omstu.fitprogwork.lab3.service.CacheService;
 import ru.omstu.fitprogwork.lab3.service.DataProcessingService;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -12,6 +14,14 @@ class Lab4Tests {
 
     @Autowired
     private DataProcessingService processingService;
+
+    @Autowired
+    private CacheService cacheService;
+
+    @BeforeEach
+    void очиститьКэшПередКаждымТестом() {
+        cacheService.clear();
+    }
 
     @Test
     void testJsonExtraction() throws Exception {
@@ -36,26 +46,36 @@ class Lab4Tests {
     }
 
     @Test
-    void testCacheWorks() throws Exception {
+    void testYamlExtraction() throws Exception {
         ExtractRequest request = new ExtractRequest();
-        request.setType("json");
-        request.setData("{\"city\": \"Omsk\"}");
-        request.setPath("/city");
+        request.setType("yaml");
+        request.setData("name: Alex");
+        request.setPath("/name");
 
-        // Первый вызов (посчитает и закеширует)
-        long start1 = System.currentTimeMillis();
-        processingService.process(request);
-        long end1 = System.currentTimeMillis();
-        long time1 = end1 - start1;
-        System.out.println("Первый запрос занял: " + time1 + " мс");
-
-        // Второй вызов (должен быть мгновенным из кеша)
-        long start2 = System.currentTimeMillis();
         String result = processingService.process(request);
-        long end2 = System.currentTimeMillis();
-        long time2 = end2 - start2;
-        System.out.println("Второй запрос (из кеша) занял: " + time2 + " мс");
+        assertEquals("Alex", result);
+    }
 
-        assertEquals("Omsk", result);
+    @Test
+    void testCacheWorks() throws Exception {
+        ExtractRequest req1 = new ExtractRequest();
+        req1.setType("json");
+        req1.setData("{\"city\": \"Omsk\"}");
+        req1.setPath("/city");
+
+        ExtractRequest req2 = new ExtractRequest();
+        req2.setType("json");
+        req2.setData("{\"name\": \"Alex\"}");
+        req2.setPath("/name");
+
+        System.out.println("Кэш до запросов:           " + cacheService.getCache());
+
+        processingService.process(req1);
+        System.out.println("Кэш после первого запроса: " + cacheService.getCache());
+
+        processingService.process(req2);
+        System.out.println("Кэш после второго запроса: " + cacheService.getCache());
+
+        assertEquals(2, cacheService.size());
     }
 }

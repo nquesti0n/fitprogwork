@@ -24,4 +24,16 @@ public class CacheService {
         logger.info("Результаты сохранены в кеш для пути: {}", request.getPath());
         cache.put(request, value);
     }
+
+    public int size() {
+        return cache.size();
+    }
+
+    public void clear() {
+        cache.clear();
+    }
+
+    public Map<ExtractRequest, String> getCache() {
+        return cache;
+    }
 }

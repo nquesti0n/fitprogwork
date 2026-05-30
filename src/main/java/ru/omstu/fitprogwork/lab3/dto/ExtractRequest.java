@@ -19,6 +19,11 @@ public boolean equals(Object o) {
 public int hashCode() {
     return java.util.Objects.hash(type, data, path);
 }
+
+@Override
+public String toString() {
+    return "[type=" + type + ", path=" + path + "]";
+}
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
     public String getData() { return data; }

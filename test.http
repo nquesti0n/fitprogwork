@@ -1,0 +1,19 @@
+### Проверка JSON (Лаба 3)
+POST http://localhost:8080/api/data/extract
+Content-Type: application/json
+
+{
+  "type": "json",
+  "data": "{ \"user\": { \"name\": \"Alex\" } }",
+  "path": "/user/name"
+}
+
+### Проверка XML (Лаба 3)
+POST http://localhost:8080/api/data/extract
+Content-Type: application/json
+
+{
+  "type": "xml",
+  "data": "<root><user><name>Alex</name></user></root>",
+  "path": "/user/name"
+}
